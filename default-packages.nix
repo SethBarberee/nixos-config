@@ -9,13 +9,6 @@
     kitty
     git
 
-    # Sound utilities
-    pavucontrol
-    qpwgraph
-    alsa-firmware
-    alsa-utils
-    sof-firmware
-
     # Graphics stuff
     mesa-demos
     clinfo
@@ -36,12 +29,6 @@
     mgba
     melonds
 
-    # Install extra KDE apps
-    kdePackages.plasma-thunderbolt
-    kdePackages.kcalc
-    kdePackages.ksystemlog
-    kdePackages.sddm-kcm
-
     hardinfo2
     lm_sensors
     wayland-utils
@@ -54,11 +41,6 @@
     pciutils
 
     google-chrome
-
-    # keyboard dev
-    qmk
-    via
-    dos2unix
 
     compiledb
     xsensors

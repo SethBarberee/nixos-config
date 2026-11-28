@@ -1,3 +1,5 @@
+{ pkgs, ... }:
+
 {
   services = {
     # Enable sound via pipewire
@@ -10,4 +12,13 @@
       pulse.enable = true;
     };
   };
+
+  environment.systemPackages = with pkgs; [
+    # Sound utilities
+    pavucontrol
+    qpwgraph
+    alsa-firmware
+    alsa-utils
+    sof-firmware
+  ];
 }

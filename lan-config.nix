@@ -122,6 +122,7 @@
   environment.systemPackages = with pkgs; [
     nvme-cli 
     piper
+    kicad
   ];
 
   services.ratbagd.enable = true; # For logitech mouse
