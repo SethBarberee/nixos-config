@@ -138,7 +138,7 @@
   boot.initrd.systemd.network.wait-online.enable = false;
 
   # Enable flakes
-  nix.settings.experimental-features = "nix-command flakes";
+  nix.settings.experimental-features = ["nix-command flakes"];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
