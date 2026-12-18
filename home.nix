@@ -7,7 +7,7 @@
 in {
   imports = [
     ./features/mangohud.nix
-    ./features/neovim.nix
+    # ./features/neovim.nix
     ./features/firefox.nix
   ];
 

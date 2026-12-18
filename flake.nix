@@ -19,6 +19,10 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nvf = {
+        url = "github:notashelf/nvf";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -28,6 +32,7 @@
     home-manager,
     nur,
     spicetify-nix,
+    nvf
   } @ inputs: let
     system = "x86_64-linux";
     pkgs = nixpkgs.legacyPackages.${system};
@@ -39,6 +44,7 @@
         nur.modules.nixos.default
         stylix.nixosModules.stylix
         spicetify-nix.nixosModules.spicetify
+        nvf.nixosModules.default
         ./configuration.nix
         home-manager.nixosModules.home-manager
         {
@@ -58,6 +64,7 @@
         nur.modules.nixos.default
         stylix.nixosModules.stylix
         spicetify-nix.nixosModules.spicetify
+        nvf.nixosModules.default
         ./lan-config.nix
         home-manager.nixosModules.home-manager
         {

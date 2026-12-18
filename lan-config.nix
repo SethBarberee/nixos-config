@@ -22,6 +22,7 @@
     ./features/qmk.nix
     ./features/spicetify.nix
     ./lan-hardware-configuration.nix
+    ./features/nvf.nix
   ];
 
   # Bootloader.
