@@ -42,10 +42,14 @@
                 maplocalleader = ",";
             };
 
-            vim.lsp = {
+            vim.autocomplete.blink-cmp = {
                 enable = true;
-                lspconfig.enable = true;
+                setupOpts.keymap.preset = "super-tab";
+                friendly-snippets.enable = true;
             };
+            vim.binds.whichKey.enable = true;
+            vim.comments.comment-nvim.enable = true;
+            vim.git.gitsigns.enable = true;
             vim.languages = {
                 nix.enable = true;
                 nix.lsp.servers = ["nixd"];
@@ -53,55 +57,57 @@
                 enableTreesitter = true;
                 enableFormat = true;
             };
-            vim.autocomplete.blink-cmp = {
+            vim.lsp = {
                 enable = true;
-                setupOpts.keymap.preset = "super-tab";
-                friendly-snippets.enable = true;
+                lspconfig.enable = true;
             };
             vim.mini = {
                 starter.enable = true;
                 bracketed.enable = true;
                 indentscope.enable = true;
             };
-            vim.treesitter.context.enable = true;
-            vim.ui.borders = {
-                enable = true;
-                globalStyle = "rounded";
-                plugins = {
-                        nvim-cmp.enable = true;
-                };
-            };
-            vim.ui.nvim-ufo.enable = true;
-            vim.ui.colorizer.enable = true;
-            vim.ui.illuminate.enable = true;
-            vim.ui.ui2.enable = true;
+            vim.notes.todo-comments.enable = true;
             vim.statusline.lualine.enable = true;
+            vim.snippets.luasnip.enable = true;
             vim.telescope = {
                 enable = true;
                 mappings = {
-                        diagnostics = "<leader>td";
-                        treesitter = "<leader>tf";
-                        liveGrep = "<leader>tg";
-                        helpTags = "<leader>th";
-                        gitFiles = "<leader>ti";
+                    buffers = "<leader>tb";
+                    diagnostics = "<leader>td";
+                    treesitter = "<leader>tf";
+                    liveGrep = "<leader>tg";
+                    helpTags = "<leader>th";
+                    gitFiles = "<leader>ti";
                 };   
             };
-            vim.notes.todo-comments.enable = true;
-            vim.snippets.luasnip.enable = true;
-            vim.git.gitsigns.enable = true;
-            vim.comments.comment-nvim.enable = true;
-            vim.visuals.hlargs-nvim = {
-                enable = true;
-                setupOpts = {
-                    color = "#95ffa4";
-                    hl_priority = 10000;
+            vim.treesitter.context.enable = true;
+            vim.ui = {
+                nvim-ufo.enable = true;
+                colorizer.enable = true;
+                illuminate.enable = true;
+                ui2.enable = true;
+                borders = {
+                    enable = true;
+                    globalStyle = "rounded";
+                    plugins = {
+                        nvim-cmp.enable = true;
+                    };
                 };
             };
-            vim.visuals.fidget-nvim = {
-                enable = true;
-                setupOpts = {
-                    progress.ignore_done_already = true;
-                    progress.suppress_on_insert = true;
+            vim.visuals = {
+                hlargs-nvim = {
+                    enable = true;
+                    setupOpts = {
+                        color = "#95ffa4";
+                        hl_priority = 10000;
+                    };
+                };
+                fidget-nvim = {
+                    enable = true;
+                    setupOpts = {
+                        progress.ignore_done_already = true;
+                        progress.suppress_on_insert = true;
+                    };
                 };
             };
 
@@ -111,7 +117,6 @@
                     # nvim-treesitter.withAllGrammars
                     quicker-nvim
                     vim-gutentags
-                    # which-key-nvim
                     vim-startuptime
                     vim-fugitive
                     nvim-web-devicons
