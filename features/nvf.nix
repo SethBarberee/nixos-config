@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{pkgs, lib, ...}: {
     programs.nvf = {
         enable = true;
         settings = {
@@ -51,32 +51,53 @@
                 }
             ];
 
-            # vim.autocmds = [
-            #     {
-            #         event = [ ];
-            #         pattern = [];
-            #         group = "";
-            #         desc = "";
-            #         callback = ''
-            #             function(args)
-            #             end
-            #         '';
-            #     }
-            # ];
+            vim.autocmds = [
+                {
+                    event = [ "BufReadPost" ];
+                    pattern = [ "*" ];
+                    group = "init.lua";
+                    callback = lib.mkLuaInline ''
+                        function(args)
+                            if vim.fn.line("'\"") >= 1 and vim.fn.line("'\"") <= vim.fn.line("$") then
+                                vim.cmd.normal { "g`\"", bang = true }
+                            end
+                        end
+                    '';
+                }
+            ];
 
             vim.autocomplete.blink-cmp = {
                 enable = true;
-                setupOpts.keymap.preset = "super-tab";
+                setupOpts.keymap = {
+                    preset = "super-tab";
+                };
                 friendly-snippets.enable = true;
             };
-            vim.binds.whichKey.enable = true;
+            vim.binds.whichKey = {
+                enable = true;
+                setupOpts = {
+                    plugins.spelling.enabled = true;
+                    icons.mappings = false;
+                };
+            };
             vim.comments.comment-nvim.enable = true;
             vim.git.vim-fugitive.enable = true;
             vim.git.gitsigns.enable = true;
             vim.languages = {
-                nix.enable = true;
-                nix.lsp.servers = ["nixd"];
+                nix = {
+                    enable = true;
+                    lsp.servers = ["nixd"];
+                };
                 clang.enable = true;
+                lua = {
+                    enable = true;
+                    extensions.lazydev.enable = true;
+                };
+                python = {
+                    enable = true;
+                    lsp.servers = ["python-lsp-server"];
+                };
+                rust.enable = true;
                 enableTreesitter = true;
                 enableFormat = true;
             };
@@ -84,6 +105,27 @@
                 enable = true;
                 lspconfig.enable = true;
                 inlayHints.enable = true;
+                lspkind.enable = true;
+                mappings = {
+                    codeAction = "<leader>lc";
+                    renameSymbol = "<leader>lR";
+                };
+                servers = {
+                    clangd = {
+                        cmd = lib.mkForce [
+                            (lib.meta.getExe' pkgs.clang-tools "clangd")
+                            "--background-index"
+                            "--header-insertion=iwyu"
+                            "-j=8"
+                            "--malloc-trim"
+                            "--completion-style=detailed"
+                            "--function-arg-placeholders"
+                            "--limit-results=0"
+                            "--enable-config"
+                        ];
+                        init_options = { clangdFileStatus = true; };
+                    };
+                };
             };
             vim.mini = {
                 starter.enable = true;
@@ -91,7 +133,24 @@
                 indentscope.enable = true;
             };
             vim.notes.todo-comments.enable = true;
-            vim.statusline.lualine.enable = true;
+            vim.statusline.lualine = {
+                enable = true;
+                setupOpts = {
+                    options.globalstatus = true;
+                    options.always_divide_middle = true;
+                    tabline = {
+                        lualine_a = [ 
+                            { 
+                                "@1" = "buffers"; 
+                                mode = 2;
+                                use_mode_colors = true;
+                            }
+                        ];
+                        lualine_y = [ "tabs" ];
+                        lualine_z = [ "os.date('%H:%M')" ];
+                    };
+                };
+            };
             vim.snippets.luasnip.enable = true;
             vim.telescope = {
                 enable = true;
@@ -171,6 +230,96 @@
                     action = ":enew<CR>";
                     desc = "open a new buffer";
                 }
+                {
+                    key = "<leader>lI";
+                    mode = "n";
+                    silent = true;
+                    action = "<cmd>LspCapabilities<cr>";
+                }
+                {
+                    key = "1";
+                    mode = "n";
+                    silent = true;
+                    noremap = true;
+                    action = "<cmd>LualineBuffersJump! 1<CR>";
+                }
+                {
+                    key = "2";
+                    mode = "n";
+                    silent = true;
+                    noremap = true;
+                    action = "<cmd>LualineBuffersJump! 2<CR>";
+                }
+                {
+                    key = "3";
+                    mode = "n";
+                    silent = true;
+                    noremap = true;
+                    action = "<cmd>LualineBuffersJump! 3<CR>";
+                }
+                {
+                    key = "4";
+                    mode = "n";
+                    silent = true;
+                    noremap = true;
+                    action = "<cmd>LualineBuffersJump! 5<CR>";
+                }
+                {
+                    key = "6";
+                    mode = "n";
+                    silent = true;
+                    noremap = true;
+                    action = "<cmd>LualineBuffersJump! 6<CR>";
+                }
+                {
+                    key = "7";
+                    mode = "n";
+                    silent = true;
+                    noremap = true;
+                    action = "<cmd>LualineBuffersJump! 7<CR>";
+                }
+                {
+                    key = "8";
+                    mode = "n";
+                    silent = true;
+                    noremap = true;
+                    action = "<cmd>LualineBuffersJump! 8<CR>";
+                }
+                {
+                    key = "9";
+                    mode = "n";
+                    silent = true;
+                    noremap = true;
+                    action = "<cmd>LualineBuffersJump! 9<CR>";
+                }
+                {
+                    key = "0";
+                    mode = "n";
+                    silent = true;
+                    noremap = true;
+                    action = "<cmd>LualineBuffersJump! 10<CR>";
+                }
+                {
+                    key = "<leader>ld";
+                    mode = "n";
+                    action = "<cmd>Glance definition <CR>";
+                }
+                {
+                    key = "<leader>li";
+                    mode = "n";
+                    action = "<cmd>Glance implementation<CR>";
+                }
+                {
+                    key = "<leader>lr";
+                    mode = "n";
+                    action = "<cmd>Glance references<CR>";
+                }
+                {
+                    key = "<Leader>hg";
+                    mode = "n";
+                    silent = true;
+                    action = ":Inspect<CR>";
+                }
             ];
 
             vim.extraPlugins = {
@@ -241,6 +390,10 @@
                                 -- }
                     '';
                 };
+                quicker-nvim = {
+                    package = pkgs.vimPlugins.quicker-nvim;
+                    setup = "require('quicker').setup {}";
+                };
             };
 
             # TODO: figure out why ctags_extra_args errors out when set
@@ -248,7 +401,6 @@
             vim.startPlugins = with pkgs.vimPlugins; [
                     glance-nvim
                     night-owl-nvim
-                    quicker-nvim
                     vim-startuptime
             ];
 
@@ -256,21 +408,16 @@
             # NOTE: Taken from @gpanders
             vim.filetype = {
                 extension = {
-                    h = {
-                        _type = "lua-inline";
-                        expr = ''
-                        {
-                            h = function(path, bufnr)
+                    h = lib.mkLuaInline ''
+                            function(path, bufnr)
                                 -- Use a lazy heuristic that #including a C++ header means it's a
                                 -- C++ header
                                 if vim.fn.search("\\C^#include <[^>.]\\+>$", "nw") ~= 0 then
                                     return "cpp"
                                 end
                                 return "c"
-                            end,
-                        }
+                            end
                         '';
-                    };
                     "pory" = "poryscript";
                 };
                 pattern = {
@@ -280,6 +427,8 @@
                     "sym_iwram.txt" = "ld";
                 };
             };
+            # NOTE: User commands aren't in nvf so stick to lua
+            mnw.luaFiles = [./user_commands.lua];
         };
     };
 }
