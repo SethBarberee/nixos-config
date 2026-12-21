@@ -79,6 +79,8 @@ in {
 
   programs.kitty = lib.mkForce {
     enable = true;
+    font.package = pkgs.nerd-fonts.hack;
+    font.name = "Hack";
 
     # NOTE: use stylix instead for now
     #extraConfig = "include ~/.config/kitty/challenger-deep.conf";

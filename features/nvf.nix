@@ -2,7 +2,26 @@
   pkgs,
   lib,
   ...
-}: {
+}: let
+  challenger-deep-nvim = pkgs.vimUtils.buildVimPlugin {
+    name = "challenger-deep.nvim";
+    src = pkgs.fetchFromGitHub {
+      owner = "SethBarberee";
+      repo = "challenger-deep.nvim";
+      rev = "48875546749ba345ce21d83fe1ba4953cb51276b";
+      hash = "sha256-bOb2cXf1xKAzJEESIuroeuvUx1ttKgwykx1xorTFWVA=";
+    };
+  };
+  symbol-usage-nvim = pkgs.vimUtils.buildVimPlugin {
+    name = "symbol-usage.nvim";
+    src = pkgs.fetchFromGitHub {
+      owner = "Wansmer";
+      repo = "symbol-usage.nvim";
+      rev = "6a449e6b37be61a110606e9a67a7a308774f120f";
+      hash = "sha256-3oIpPETGq+EWOfAGT+5mZBPugntwSvoqc+NwlEyd2ts=";
+    };
+  };
+in {
   programs.nvf = {
     enable = true;
     settings = {
@@ -100,6 +119,30 @@
           };
           completion.menu.draw = {
             treesitter = ["lsp" "buffer"];
+            components = {
+              kind_icon = {
+                text = lib.mkLuaInline ''
+                  function(ctx)
+                      local kind_icon, _, _ = require('mini.icons').get('lsp', ctx.kind)
+                      return kind_icon
+                  end
+                '';
+                highlight = lib.mkLuaInline ''
+                  function(ctx)
+                      local _, hl, _ = require('mini.icons').get('lsp', ctx.kind)
+                      return hl
+                  end
+                '';
+              };
+              kind = {
+                highlight = lib.mkLuaInline ''
+                  function(ctx)
+                      local _, hl, _ = require('mini.icons').get('lsp', ctx.kind)
+                      return hl
+                  end
+                '';
+              };
+            };
           };
           signature.enabled = true;
         };
@@ -137,7 +180,6 @@
         enable = true;
         lspconfig.enable = true;
         inlayHints.enable = true;
-        lspkind.enable = true;
         mappings = {
           codeAction = "<leader>lc";
           renameSymbol = "<leader>lR";
@@ -163,6 +205,7 @@
         starter.enable = true;
         bracketed.enable = true;
         indentscope.enable = true;
+        icons.enable = true;
       };
       vim.notes.todo-comments.enable = true;
       vim.statusline.lualine = {
@@ -224,7 +267,6 @@
             progress.suppress_on_insert = true;
           };
         };
-        nvim-web-devicons.enable = true;
       };
 
       vim.keymaps = [
@@ -354,7 +396,20 @@
         }
       ];
 
+      # NOTE: Load my colorscheme
+      vim.luaConfigRC.challenger-deep = "vim.cmd('colorscheme challenger-deep')";
+
       vim.extraPlugins = {
+        symbol-usage = {
+          package = symbol-usage-nvim;
+          setup = "require('symbol-usage').setup {
+                request_pending_text = false,
+                vt_position = 'end_of_line'
+          } ";
+        };
+        challenger-deep = {
+          package = challenger-deep-nvim;
+        };
         gutentags = {
           package = pkgs.vimPlugins.vim-gutentags;
           setup = ''
