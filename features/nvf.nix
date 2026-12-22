@@ -173,6 +173,9 @@ in {
           lsp.servers = ["python-lsp-server"];
         };
         rust.enable = true;
+        make.enable = true;
+        json.enable = true;
+        assembly.enable = true;
         enableTreesitter = true;
         enableFormat = true;
       };
@@ -239,6 +242,14 @@ in {
         };
       };
       vim.treesitter.context.enable = true;
+      vim.treesitter.queries = [{
+        type = "highlights";
+        filetypes = ["asm"];
+        loadtype = "extends";
+        query = '';
+           (reg) @variable 
+        '';
+      }];
       vim.ui = {
         nvim-ufo.enable = true;
         colorizer.enable = true;
@@ -376,12 +387,12 @@ in {
         {
           key = "<leader>ld";
           mode = "n";
-          action = "<cmd>Glance definition <CR>";
+          action = "<cmd>Glance definitions<CR>";
         }
         {
           key = "<leader>li";
           mode = "n";
-          action = "<cmd>Glance implementation<CR>";
+          action = "<cmd>Glance implementations<CR>";
         }
         {
           key = "<leader>lr";
@@ -393,6 +404,21 @@ in {
           mode = "n";
           silent = true;
           action = ":Inspect<CR>";
+          desc = "highlight-groups";
+        }
+        {
+          key = "<leader>bd";
+          mode = "n";
+          silent = true;
+          action = "<cmd>bd<cr>";
+          desc = "quit-buffer";
+        }
+        {
+          key = "<leader>bl";
+          mode = "n";
+          silent = true;
+          action = "<cmd>ls<cr>";
+          desc = "list-buffers";
         }
       ];
 
